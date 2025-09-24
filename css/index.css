@@ -1,7 +1,7 @@
 :root {
     --main-color: #19c8fa;
     --transparent-color: rgb(15 116 143 / 70%);
-    --section-padding: 70px
+    --section-padding: 100px
 }
 
 
@@ -9,6 +9,14 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15
 }
 
 .border {
@@ -740,6 +748,7 @@ header .container::after {
 
 .about {
     overflow: hidden;
+    padding: var(--section-padding) 0;
 }
 
 .about img {
@@ -793,7 +802,6 @@ header .container::after {
 .statustic .container .box {
     padding: 50px;
     background-color: var(--transparent-color);
-
 }
 
 @media (max-width: 767px) {
@@ -818,8 +826,8 @@ header .container::after {
     background-color: black;
     width: 70px;
     height: 70px;
-    border-radius: 50%;
-    line-height: 70px;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    line-height: 66px;
     color: white;
     margin-bottom: 12px;
     font-size: 30px;
@@ -910,10 +918,6 @@ header .container::after {
     margin-bottom: 10px;
 }
 
-
-
-
-
 .our-skills .skills .progress-holder {
     margin-bottom: 50px;
 }
@@ -960,9 +964,9 @@ header .container::after {
 
 .our-skills .bollets {
     display: flex;
-    width: 12%;
-    justify-content: space-between;
-    margin: 50px auto 50px
+    margin: 50px auto 50px;
+    justify-content: center;
+    gap: 7px;
 }
 
 .our-skills .bollets li {
@@ -980,29 +984,438 @@ header .container::after {
 }
 
 
+/*===========================================================================
+    Quote
+ ===========================================================================*/
 
-
-/*
-@media (max-width: 991px) {
-    .our-skills .testimonials {
-        flex-basis: 100%;
-    }
-
-    .our-skills .skills {
-        flex-basis: 100%;
-    }
-}
-
-.our-skills .testimonials .content .text {
-    border-bottom: 1px solid #ccc;
-    line-height: 1.8;
-}
-
-.our-skills .testimonials .content .text p {
-    color: #777;
-    text-align: right;
-    font-size: 14px;
-    margin-bottom: 10px;
+.quote {
+    padding: var(--section-padding) 0;
+    background-image: url('../images/quote.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+    text-align: center;
     position: relative;
+}
+
+.quote::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: rgb(0 0 0 / 75%);
+    height: 100%;
+    width: 100%;
+}
+
+.quote .container {
+    position: relative;
+}
+
+.quote .container q {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+
+q::before {
+    content: '';
+}
+
+
+.quote .container span {
+    display: block;
+}
+
+
+/*===========================================================================
+    Pricing
+ ===========================================================================*/
+.pricing {
+    padding: var(--section-padding) 0;
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, auto));
+    gap: 25px;
+}
+
+.plan {
+    background-color: rgb(205 200 193 / 9%);
+    text-align: center;
+    position: relative;
+}
+
+@media (min-width:992px) and (max-width:1199px) {
+    .plan3 {
+        grid-column: 1/-1;
+        margin: auto;
+        width: 32%;
+    }
+}
+
+.plan::before {
+    content: '';
+    position: absolute;
+    background: rgba(0, 0, 0, 0.929);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    transition: height 0.4s ease-in-out;
+}
+
+.plan:hover::before,
+.plan {
+    height: 100%;
+}
+
+.plan:hover {
+    color: white;
+}
+
+.plan .head {
+    border-top: 1px solid var(--main-color);
+    border-bottom: 1px solid var(--main-color);
+    padding: 40px 20px;
+}
+
+.plan .head h3 {
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.plan .head span {
+    font-size: 40px;
+    font-weight: bold;
+    position: relative;
+}
+
+.plan .head span::before {
+    content: '$';
+    position: absolute;
+    font-size: 25px;
+    font-weight: normal;
+    left: -25px;
+    top: -10px;
+}
+
+.plan .head span::after {
+    content: '/Mo';
+    position: absolute;
+    right: -50px;
+    bottom: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.plan ul li {
+    padding: 20px;
+    position: relative;
+}
+
+.plan ul li::before {
+    content: '';
+    position: absolute;
+    background-color: var(--main-color);
+    width: 140px;
+    height: 1px;
+    left: 50%;
+    width: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+
+.plan ul li:last-child::before {
+    width: 100%;
+}
+
+.plan .foot a {
+    display: block;
+    text-decoration: none;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid var(--main-color);
+    position: relative;
+}
+
+.pricing .contact-text {
+    text-align: center;
+    margin: 50px auto 20px;
+    font-size: 20px;
+}
+
+.pricing .contact-link {
+    text-decoration: none;
+    background-color: var(--main-color);
+    display: block;
+    text-align: center;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 15px 30px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: 0.4s;
+}
+
+.pricing .contact-link:hover {
+    border-color: #695d75;
+    background-color: #fff;
+    color: var(--main-color);
+    color: #14748f;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/*===========================================================================
+    Subscribe
+ ===========================================================================*/
+.subscribe {
+    padding: var(--section-padding) 0;
+    background-image: url(../images/subscribe.jpg);
+    background-size: cover;
+    position: relative;
+    color: white;
+}
+
+.subscribe::before {
+    content: '';
+    position: absolute;
+    background-color: rgb(0 0 0 / 50%);
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.subscribe .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+@media (max-width:991px) {
+    .subscribe .container {
+        flex-direction: column;
+    }
+}
+
+.subscribe .container form {
+    display: flex;
+    position: relative;
+    width: 500px;
+    max-width: 100%;
+}
+
+.subscribe .container form i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 25px;
+}
+
+.subscribe .container form input[type='email'] {
+    color: white;
+    border: 1px solid white;
+    border-right: none;
+    background: none;
+    padding: 20px 20px 20px 60px;
+    caret-color: var(--main-color);
+    width: calc(100% - 130px);
+}
+
+.subscribe .container form ::placeholder {
+    color: white;
+}
+
+.subscribe .container form input[type='submit'] {
+    width: 130px;
+    background-color: var(--main-color);
+    color: white;
+    font-size: 16px;
+    border: 1px solid white;
+    border-left: none;
+    padding: 10px 20px;
+    text-transform: uppercase
+}
+
+.subscribe form input[type="email"]:focus,
+.subscribe form input[type="submit"]:focus {
+    outline: none;
+}
+
+.subscribe .container p {
+    line-height: 2;
+    text-align: center;
+}
+
+
+/*===========================================================================
+    Contact
+ ===========================================================================*/
+.contact {
+    padding: var(--section-padding) 0;
+}
+
+
+.contact .container .content {
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 767px) {
+    .contact .container .content {
+        flex-direction: column;
+    }
+}
+
+.contact .container .content form {
+    flex-basis: 70%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.contact .container .content .info {
+    flex-basis: 25%;
+}
+
+@media (max-width: 767px) {
+    .contact .container .content .info {
+        order: -1;
+        text-align: center;
+    }
+}
+
+.contact .container .content form input,
+textarea {
+    display: block;
+    margin-bottom: 30px;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+.contact .container .content form input:focus,
+textarea {
+    outline: none;
+}
+
+.contact .container .content form input[type="submit"] {
+    width: fit-content;
+    padding: 20px 25px;
+    background-color: var(--main-color);
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: 0.4s;
+}
+
+.contact .container .content form .contact-btn:hover {
+    border-color: #695d75;
+    background-color: #fff;
+    color: #14748f;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.contact .container .content .info h4 {
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.contact .container .content .info span {
+    display: block;
+    color: #777;
     margin-bottom: 10px;
-} */
+}
+
+.contact .container .content .info h4:nth-of-type(2) {
+    margin-top: 90px
+}
+
+@media (max-width: 767px) {
+    .contact .container .content .info h4:nth-of-type(2) {
+        margin-top: 30px;
+    }
+}
+
+.contact .container .content .info address {
+    color: #777;
+    line-height: 2;
+}
+
+@media (max-width: 767px) {
+    .contact .content .info address {
+        margin-bottom: 40px;
+    }
+}
+
+/*===========================================================================
+    Footer
+ ===========================================================================*/
+
+.footer {
+    padding-block: calc(var(--section-padding) / 2);
+    background-image: url('../images/subscribe.jpg');
+    background-size: cover;
+    position: relative;
+    text-align: center;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgb(0 0 0 / 70%);
+    height: 100%;
+    width: 100%;
+}
+
+.footer .container {
+    position: relative;
+    color: white;
+}
+
+.footer .container img {
+    margin-bottom: 20px;
+}
+
+.footer .container p:first-of-type {
+    padding: 20px;
+    border-bottom: 1px solid white;
+    width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+.footer .container .social-icons i {
+    padding: 10px 15px;
+    display: inline;
+}
+
+.footer .container .copyright {
+    margin-top: 60px;
+}
+
+.footer .container .copyright span {
+    color: var(--main-color);
+    font-weight: bold;
+}
